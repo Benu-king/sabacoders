@@ -20,7 +20,7 @@ IS_PRODUCTION = APP_ENV == "production"
 DB_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE / 'saba.db'}")
 if IS_PRODUCTION and (not os.getenv("DATABASE_URL") or DB_URL.startswith("sqlite")):
     raise RuntimeError("Production requires DATABASE_URL pointing to PostgreSQL; SQLite is for development/tests only.")
-UPLOADS = pathlib.Path(os.getenv("UPLOAD_DIR", str(BASE / "uploads"))).resolve()
+UPLOADS = pathlib.Path(os.getenv("UPLOAD_DIR", "/tmp/uploads"))
 REQUIRE_APPROVAL = os.getenv("REQUIRE_APPROVAL", "1") == "1"   # teachers need admin approval to publish
 COOKIE_SECURE = os.getenv("COOKIE_SECURE", "1" if IS_PRODUCTION else "0") == "1"
 if IS_PRODUCTION and not COOKIE_SECURE:
