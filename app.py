@@ -684,7 +684,8 @@ if (BASE / "static").is_dir():
 else:
     @app.get("/", include_in_schema=False)
     def homepage():
-        index = BASE / "index.html"
+        index = BASE / "homepage.html"
+        if not index.is_file(): index = BASE / "index.html"
         if not index.is_file(): raise HTTPException(404, "Website homepage not found")
         return FileResponse(index)
 
